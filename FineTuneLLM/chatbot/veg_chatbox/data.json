@@ -1,0 +1,102 @@
+[
+  {
+    "context": "A long green vegetable often used in sambhar and stir fries.",
+    "question": "Which vegetable is long and green with a slim shape?",
+    "answer": "Drumstick (Moringa)"
+  },
+  {
+    "context": "A leafy green vegetable rich in iron and common in Indian curries.",
+    "question": "Which vegetable is leafy, green, and rich in iron?",
+    "answer": "Spinach (Palak)"
+  },
+  {
+    "context": "A round purple vegetable commonly used in bharwa and curries.",
+    "question": "Which vegetable is small, round, and purple?",
+    "answer": "Brinjal (Baingan)"
+  },
+  {
+    "context": "A starchy root vegetable used for fries and curries.",
+    "question": "Which vegetable is a common starchy tuber?",
+    "answer": "Potato (Aloo)"
+  },
+  {
+    "context": "A long curved yellow fruit that is sweet to taste.",
+    "question": "Which fruit is long, yellow, and sweet?",
+    "answer": "Banana"
+  },
+  {
+    "context": "A citrus fruit that is round and orange in color.",
+    "question": "Which fruit is orange, round, and juicy?",
+    "answer": "Orange (Santra)"
+  },
+  {
+    "context": "A crunchy red root vegetable used in salads.",
+    "question": "Which vegetable is red, crunchy, and grows underground?",
+    "answer": "Carrot (Gajar)"
+  },
+  {
+    "context": "A large green fruit with red juicy flesh and black seeds.",
+    "question": "Which fruit is big, green outside and red inside?",
+    "answer": "Watermelon (Tarbooz)"
+  },
+  {
+    "context": "A vegetable with a green outer layer and many layers inside.",
+    "question": "Which vegetable has many layers and a strong smell?",
+    "answer": "Onion (Pyaaz)"
+  },
+  {
+    "context": "A small green vegetable often used in pulao and curries.",
+    "question": "Which vegetable is small, round, and green?",
+    "answer": "Green Peas (Matar)"
+  },
+  {
+    "context": "A tropical fruit with a thorny exterior and sweet yellow flesh.",
+    "question": "Which fruit is spiky outside and sweet inside?",
+    "answer": "Pineapple (Ananas)"
+  },
+  {
+    "context": "A long dark green vegetable with tiny bumps on the surface.",
+    "question": "Which vegetable is long, green, and bitter in taste?",
+    "answer": "Bitter Gourd (Karela)"
+  },
+  {
+    "context": "A soft orange fruit known for its sweetness and juice.",
+    "question": "Which fruit is orange, soft, and very sweet?",
+    "answer": "Papaya"
+  },
+  {
+    "context": "A green leafy vegetable used for saag and parathas.",
+    "question": "Which leafy vegetable is dark green and rich in nutrients?",
+    "answer": "Fenugreek Leaves (Methi)"
+  },
+  {
+    "context": "A green vegetable with a tree-like shape.",
+    "question": "Which vegetable looks like a small green tree?",
+    "answer": "Broccoli"
+  },
+  {
+    "context": "A sweet tropical fruit with yellow skin and fibrous fleshy interior.",
+    "question": "Which fruit is yellow, sweet, and known as the king of fruits?",
+    "answer": "Mango"
+  },
+  {
+    "context": "A round green or red vegetable used in salads and curries.",
+    "question": "Which vegetable is round, juicy, and commonly used raw?",
+    "answer": "Tomato (Tamatar)"
+  },
+  {
+    "context": "A green long vegetable used in curries and chutneys.",
+    "question": "Which vegetable is long, slender, and light green?",
+    "answer": "Ridge Gourd (Turai)"
+  },
+  {
+    "context": "A fruit with green skin and creamy texture inside.",
+    "question": "Which fruit is green outside and creamy inside?",
+    "answer": "Avocado (Butter Fruit)"
+  },
+  {
+    "context": "A crunchy white vegetable with a flower-like appearance.",
+    "question": "Which vegetable looks like a white flower?",
+    "answer": "Cauliflower (Phool Gobi)"
+  }
+]
