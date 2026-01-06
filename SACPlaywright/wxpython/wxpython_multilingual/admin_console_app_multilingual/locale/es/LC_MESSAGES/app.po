@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+msgid "Admin Console"
+msgstr "Consola de administración"
+
+msgid "Welcome to Admin Console"
+msgstr "Bienvenido a la consola de administración"
+
+msgid "User Management"
+msgstr "Gestión de usuarios"
+
+msgid "Bulk User Create"
+msgstr "Creación masiva de usuarios"
+
+msgid "Bulk User Update"
+msgstr "Actualización masiva de usuarios"
+
+msgid "Bulk User Delete"
+msgstr "Eliminación masiva de usuarios"
+
+msgid "Bulk User Deactivate"
+msgstr "Desactivación masiva de usuarios"
+
+msgid "Teams Management"
+msgstr "Gestión de equipos"
+
+msgid "Create Team"
+msgstr "Crear equipo"
+
+msgid "Manage Teams"
+msgstr "Gestionar equipos"
+
+msgid "Team Permissions"
+msgstr "Permisos del equipo"
+
+msgid "Content Administration"
+msgstr "Administración de contenido"
+
+msgid "Upload Content"
+msgstr "Subir contenido"
+
+msgid "Manage Content"
+msgstr "Gestionar contenido"
+
+msgid "Content Approval"
+msgstr "Aprobación de contenido"
+
+msgid "Settings"
+msgstr "Configuración"
+
+msgid "General Settings"
+msgstr "Configuración general"
+
+msgid "Security"
+msgstr "Seguridad"
+
+msgid "Integrations"
+msgstr "Integraciones"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "English"
+msgstr "Inglés"
+
+msgid "French"
+msgstr "Francés"
+
+msgid "Spanish"
+msgstr "Español"
+
+msgid "Exit application?"
+msgstr "¿Salir de la aplicación?"
+
+msgid "Confirm Exit"
+msgstr "Confirmar salida"
