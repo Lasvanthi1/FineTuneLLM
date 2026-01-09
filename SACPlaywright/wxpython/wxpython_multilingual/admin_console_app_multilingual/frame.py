@@ -15,6 +15,9 @@ class AdminFrame(wx.Frame):
         build_menus(self)
         self.Bind(wx.EVT_CLOSE, self.on_close)
 
+        self.statusbar = self.CreateStatusBar()
+        self.statusbar.SetStatusText("Ready")
+
         panel = wx.Panel(self)
         txt = wx.StaticText(panel, label=_("Welcome to Admin Console"))
         sizer = wx.BoxSizer(wx.VERTICAL)
@@ -28,6 +31,17 @@ class AdminFrame(wx.Frame):
         self.locale_mgr.set_language(code)
         build_menus(self)
         self.SetTitle(_("Admin Console"))
+        self.statusbar.SetStatusText(f"Language changed to {code.upper()}")
+
+    def show_action_popup(self, text):
+        dlg = wx.MessageDialog(
+            self,
+            f"Action selected: {text}",
+            "Action",
+            wx.OK | wx.ICON_INFORMATION
+        )
+        dlg.ShowModal()
+        dlg.Destroy()
 
     def on_close(self, event):
         dlg = wx.MessageDialog(

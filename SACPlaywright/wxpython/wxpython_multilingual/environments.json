@@ -1,0 +1,18 @@
+{
+    "DEV": {
+        "host": "jshs",
+        "port": "knkdn",
+        "username": "KNKN",
+        "password": "KNK",
+        "lpkp": "uhi"
+    },
+    "QA": {
+        "host": "sbznkzn",
+        "port": "jshdshc",
+        "password": "sdjsoj"
+    },
+    "lash": {
+        "new_variable": "jhjhi"
+    },
+    "anbu": {}
+}
