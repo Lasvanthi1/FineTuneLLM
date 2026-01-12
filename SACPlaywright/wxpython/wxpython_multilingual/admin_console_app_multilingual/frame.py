@@ -1,6 +1,9 @@
 import wx
 from locale_manager import LocaleManager
 from menus import build_menus
+from environment import EnvDialog
+from tenant_manager import TenantManager
+
 
 _ = wx.GetTranslation
 
@@ -40,6 +43,11 @@ class AdminFrame(wx.Frame):
             "Action",
             wx.OK | wx.ICON_INFORMATION
         )
+        dlg.ShowModal()
+        dlg.Destroy()
+
+    def open_sac_tenants(self, event):
+        dlg = TenantManager(self)
         dlg.ShowModal()
         dlg.Destroy()
 

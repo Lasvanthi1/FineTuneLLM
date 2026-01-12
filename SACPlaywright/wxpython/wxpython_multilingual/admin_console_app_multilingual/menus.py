@@ -1,4 +1,6 @@
 import wx
+from environment import EnvDialog
+
 _ = wx.GetTranslation
 
 def build_menus(frame):
@@ -40,13 +42,21 @@ def build_menus(frame):
     bar.Append(admin_menu, _("Admin"))
     # -------- Settings --------
     setting_menu = wx.Menu()
-    setting = [_("General Settings"), _("Security"), _("Integrations")]
-    for c in setting:
+
+    setting_items = [_("General Settings"), _("Security"), _("Integrations")]
+    for c in setting_items:
         item = setting_menu.Append(wx.ID_ANY, c)
         frame.Bind(wx.EVT_MENU,
                    lambda e, y=c: frame.show_action_popup(y),
                    item)
+
+    setting_menu.AppendSeparator()
+
+    manage_tenants = setting_menu.Append(wx.ID_ANY, _("Manage SAC Tenants"))
+    frame.Bind(wx.EVT_MENU, frame.open_sac_tenants, manage_tenants)
+
     bar.Append(setting_menu, _("Settings"))
+
     #_______Language_______
     lang = wx.Menu()
     for code, label in [("en", "English"), ("fr", "French"), ("es", "Spanish")]:

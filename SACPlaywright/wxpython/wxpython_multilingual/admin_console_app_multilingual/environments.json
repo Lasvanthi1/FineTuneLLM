@@ -1,0 +1,19 @@
+{
+    "SAC_TENANT": {
+        "dfdf": "dsfs",
+        "dfdfsdsd": "dfsdf",
+        "dfsdfc": "sdsdds",
+        "wewe": "erwe"
+    },
+    "SAC_TENANTS": {
+        "one": {
+            "SACserviceFQDN": "cs",
+            "SACtokenFQDN": "sdsad",
+            "Client ID": "lash",
+            "Secret": "ojoajs",
+            "ContentNamespace": "sdsk",
+            "SACplatform": "CF",
+            "SAMLSSO": "snkdn"
+        }
+    }
+}
