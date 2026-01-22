@@ -1,5 +1,11 @@
 import wx
 from tile import Tile
+from theme import (
+    AppTheme,
+    apply_panel_theme,
+    apply_header_text
+)
+
 
 
 class Dashboard(wx.ScrolledWindow):
@@ -156,6 +162,8 @@ class Dashboard(wx.ScrolledWindow):
         self.SetSizer(self.main_sizer)
         self.FitInside()
 
+        apply_panel_theme(self)
+
         # Initial favorites render
         self.rebuild_favorites()
 
@@ -235,6 +243,8 @@ class Dashboard(wx.ScrolledWindow):
         self.no_results.Show(not found)
         self.Layout()
         self.FitInside()
+
+
 
     def on_tenant_changed(self):
         """

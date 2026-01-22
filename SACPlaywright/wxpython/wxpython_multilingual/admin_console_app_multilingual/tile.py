@@ -1,6 +1,14 @@
 import wx
 import os
 import sys
+from theme import (
+    AppTheme,
+    apply_card_theme,
+    apply_header_text,
+    apply_body_text
+)
+
+
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ICONS_DIR = os.path.join(BASE_DIR, "assets", "icons")
@@ -97,6 +105,11 @@ class Tile(wx.Panel):
         title.Bind(wx.EVT_LEFT_UP, self._on_tile_click)
         desc.Bind(wx.EVT_LEFT_UP, self._on_tile_click)
         self.heart.Bind(wx.EVT_LEFT_UP, self._on_heart_click)
+
+        # ---------------- THEME ----------------
+        apply_card_theme(self)
+        apply_header_text(title)
+        apply_body_text(desc)
 
     # ------------------------------------------------
     # HEART CLICK (NO PROPAGATION)
