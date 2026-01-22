@@ -9,9 +9,9 @@ JSON_FILE = "environments.json"
 _ = wx.GetTranslation
 
 class TenantManager(wx.Dialog):
-    def __init__(self, parent):
-        super().__init__(parent, title=_("Manage SAC Tenants"), size=(400, 300))
-
+    def __init__(self, parent, active_tenant=None):
+        super().__init__(parent, title="Manage SAC Tenants", size=(700, 500))
+        self.active_tenant = active_tenant
         panel = wx.Panel(self)
         vbox = wx.BoxSizer(wx.VERTICAL)
 
@@ -58,6 +58,18 @@ class TenantManager(wx.Dialog):
             self.load_tenants()
         dlg.Destroy()
 
+    def on_cell_changed(self, event):
+        row = event.GetRow()
+        col = event.GetCol()
+
+        # Only track changes in VALUE column
+        if col == 1:
+            self.is_dirty = True
+            self.save_btn.Enable()
+            self.discard_btn.Enable()
+
+        event.Skip()
+
     def edit_tenant(self, event):
         sel = self.listbox.GetSelection()
         if sel == wx.NOT_FOUND:
@@ -69,16 +81,38 @@ class TenantManager(wx.Dialog):
         sel = self.listbox.GetSelection()
         if sel == wx.NOT_FOUND:
             return
+
         name = self.listbox.GetString(sel)
 
-        with open(JSON_FILE) as f:
+        # 🚨 Protect active tenant
+        if name == self.active_tenant:
+            dlg = wx.MessageDialog(
+                self,
+                f"'{name}' is the currently active tenant.\n\n"
+                "Deleting the active tenant may affect the running session.\n\n"
+                "Do you want to continue?",
+                "Confirm Delete Active Tenant",
+                wx.YES_NO | wx.NO_DEFAULT | wx.ICON_WARNING
+            )
+
+            if dlg.ShowModal() != wx.ID_YES:
+                dlg.Destroy()
+                return
+
+            dlg.Destroy()
+
+        # --- Delete from storage ---
+        with open(JSON_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
+
         data.get(_("SAC_TENANTS"), {}).pop(name, None)
 
-        with open(JSON_FILE, "w") as f:
+        with open(JSON_FILE, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=4)
 
+        # --- Refresh UI ---
         self.load_tenants()
+
 
     def rename_tenant(self, event):
         sel = self.listbox.GetSelection()
