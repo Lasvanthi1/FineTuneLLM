@@ -275,15 +275,13 @@ class AdminFrame(wx.Frame):
         dlg.Destroy()
 
     def open_sac_tenants(self, event):
-        active_tenant = None
-        if hasattr(self, "tenant_choice"):
-            active_tenant = self.tenant_choice.GetStringSelection()
+        self.open_manage_tenant_dialog()
 
-        dlg = TenantManager(self, active_tenant=active_tenant)
+    def open_manage_tenant_dialog(self):
+        from tenant_manager import TenantManager
+        dlg = TenantManager(self)
         dlg.ShowModal()
         dlg.Destroy()
-        # 🔥 Refresh tenant dropdown & UI after changes
-        self.refresh_tenant_dropdown()
 
     def reset_environment_ui(self):
         default_bg = wx.SystemSettings.GetColour(wx.SYS_COLOUR_3DFACE)

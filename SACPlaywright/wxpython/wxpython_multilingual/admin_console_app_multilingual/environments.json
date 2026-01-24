@@ -6,14 +6,27 @@
         "wewe": "erwe"
     },
     "SAC_TENANTS": {
-        "one": {
-            "SACserviceFQDN": "cs",
-            "SACtokenFQDN": "sdsad",
-            "Client ID": "lash",
-            "Secret": "ojoajs",
-            "ContentNamespace": "sdsk",
+        "lash": {
+            "Type": "Sandbox",
+            "Environment Color": "Purple",
+            "SACserviceFQDN": "sd",
+            "SACtokenFQDN": "s",
+            "Client ID": "we",
+            "Secret": "grg",
+            "ContentNamespace": "gfg",
             "SACplatform": "CF",
-            "SAMLSSO": "snkdn"
+            "SAMLSSO": "fdf"
+        },
+        "anbu": {
+            "Type": "Production",
+            "Environment Color": "Orange",
+            "SACserviceFQDN": "ee",
+            "SACtokenFQDN": "ds",
+            "Client ID": "df",
+            "Secret": "df",
+            "ContentNamespace": "df",
+            "SACplatform": "CF",
+            "SAMLSSO": "d"
         }
     }
 }
