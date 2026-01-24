@@ -66,3 +66,33 @@ class DashboardFavorites:
     # ------------------------------
     def has_favorites(self):
         return bool(self.tiles)
+
+    def toggle(self, title, is_favorite):
+        if is_favorite:
+            self.add(title)
+        else:
+            self.remove(title)
+
+    def toggle(self, tile,is_favorite):
+        title = tile.title
+
+        if title in self.favorite_titles:
+            self.favorite_titles.remove(title)
+            self.remove_favorite_tile(title)
+        else:
+            self.favorite_titles.add(title)
+            self.add_favorite_tile(tile)
+
+    def add_favorite_tile(self, tile):
+        fav_tile = tile.clone_for_favorite(self)
+        self.sizer.Add(fav_tile, 0, wx.EXPAND | wx.ALL, 5)
+        self.Layout()
+
+    def remove_favorite_tile(self, title):
+        for child in self.GetChildren():
+            if getattr(child, "title", None) == title:
+                self.sizer.Detach(child)
+                child.Destroy()
+                break
+        self.Layout()
+

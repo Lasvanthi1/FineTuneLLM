@@ -29,6 +29,9 @@ class Dashboard(wx.ScrolledWindow):
             self,
             on_favorite_toggle=self.on_favorite_toggle
         )
+        self.main_sizer.Add(self.favorites, 0, wx.EXPAND | wx.ALL, 5)
+        self.favorites.Hide()
+
         build_tiles(self)
 
         self.no_results = wx.StaticText(
@@ -69,3 +72,12 @@ class Dashboard(wx.ScrolledWindow):
             self.favourites.add_favorite(tile_data)
         else:
             self.favourites.remove_favorite(tile_id)
+
+    def clear(self):
+        self.favorite_titles.clear()
+
+        for child in self.GetChildren():
+            self.sizer.Detach(child)
+            child.Destroy()
+
+        self.Layout()
