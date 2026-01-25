@@ -7,8 +7,8 @@ _ = wx.GetTranslation
 def build_menus(frame):
     bar = wx.MenuBar()
 
-    # Store searchable menu items on frame
-    frame._menu_items = []
+    frame._menu_items = []     # Store searchable menu items on frame
+
 
     # ---------------- Admin ----------------
     admin_menu = wx.Menu()

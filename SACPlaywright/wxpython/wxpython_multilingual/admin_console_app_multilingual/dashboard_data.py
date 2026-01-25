@@ -1,3 +1,4 @@
+#tile data
 def build_categories(dashboard):
     return {
         "User Management": [

@@ -2,10 +2,13 @@ import wx
 import json
 import os
 from environment import EnvDialog
+from storage import get_json_path,ensure_json_exists
+
 from locale_manager import LocaleManager
+ensure_json_exists()
+JSON_FILE = str(get_json_path())
 
 
-JSON_FILE = "environments.json"
 _ = wx.GetTranslation
 
 class TenantManager(wx.Dialog):
@@ -48,7 +51,7 @@ class TenantManager(wx.Dialog):
         if not os.path.exists(JSON_FILE):
             return
         with open(JSON_FILE) as f:
-            tenants = json.load(f).get(_("SAC_TENANTS"), {})
+            tenants = json.load(f).get(_("SAC_TENANT"), {})
         self.listbox.AppendItems(list(tenants.keys()))
 
     def add_tenant(self, event):
@@ -74,8 +77,19 @@ class TenantManager(wx.Dialog):
         sel = self.listbox.GetSelection()
         if sel == wx.NOT_FOUND:
             return
-        EnvDialog(self, self.listbox.GetString(sel)).ShowModal()
+
+        edited_tenant = self.listbox.GetString(sel)
+
+        EnvDialog(self, edited_tenant).ShowModal()
+
         self.load_tenants()
+        parent = self.GetParent()
+
+
+        # ✅ IMPORTANT: if the edited tenant is currently active, update colours immediately
+        if parent and hasattr(parent, "active_tenant") and parent.active_tenant == edited_tenant:
+            if hasattr(parent, "apply_environment_color"):
+                parent.apply_environment_color(edited_tenant)
 
     def delete_tenant(self, event):
         sel = self.listbox.GetSelection()
@@ -105,7 +119,7 @@ class TenantManager(wx.Dialog):
         with open(JSON_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
 
-        data.get(_("SAC_TENANTS"), {}).pop(name, None)
+        data.get(_("SAC_TENANT"), {}).pop(name, None)
 
         with open(JSON_FILE, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=4)
@@ -113,6 +127,9 @@ class TenantManager(wx.Dialog):
         # --- Refresh UI ---
         self.load_tenants()
 
+        parent = self.GetParent()
+        if self.listbox.GetCount() == 0:
+            parent.reset_environment_ui()  # Reset colors and state immediately
 
     def rename_tenant(self, event):
         sel = self.listbox.GetSelection()
@@ -146,7 +163,7 @@ class TenantManager(wx.Dialog):
         with open(JSON_FILE, "r") as f:
             data = json.load(f)
 
-        tenants = data.get("SAC_TENANTS", {})
+        tenants = data.get("SAC_TENANT", {})
 
         if new_name in tenants:
             wx.MessageBox(_("Tenant name already exists"), _("Error"))
@@ -159,4 +176,6 @@ class TenantManager(wx.Dialog):
             json.dump(data, f, indent=4)
 
         self.load_tenants()
+
+
 

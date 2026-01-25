@@ -1,98 +1,147 @@
+# dashboard_favorites.py
 import wx
+
 from tile import Tile
+from environment import get_favorites, set_favorites
 
 
-class DashboardFavorites:
-    def __init__(self, parent, on_favorite_toggle):
-        self.parent = parent
-        self.on_favorite_toggle = on_favorite_toggle
+class DashboardFavorites(wx.Panel):
+    """
+    Favorites area shown at the top of the dashboard.
+    - Stores favorites per tenant in environments.json
+    - Tile calls: on_favorite_toggle(title, is_favorite)
+    """
+
+    def __init__(self, dashboard, on_favorite_toggle=None):
+        super().__init__(dashboard)
+        self.dashboard = dashboard
+        self.on_favorite_toggle = on_favorite_toggle  # accepted for compatibility
+
+        self.tenant_name = None
         self.favorite_titles = set()
-        self.tiles = {}
+        self.tiles_by_title = {}
 
-        # ===== Favorites Header =====
-        self.header = wx.StaticText(parent, label="Favorites")
+        root = wx.BoxSizer(wx.VERTICAL)
+
+        self.header = wx.StaticText(self, label="Favorites")
         self.header.SetFont(wx.Font(
             12, wx.FONTFAMILY_SWISS,
             wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD
         ))
 
-        # ===== Favorites Container =====
-        self.sizer = wx.WrapSizer(wx.HORIZONTAL)
+        self.wrap = wx.WrapSizer(wx.HORIZONTAL)
 
-        parent.main_sizer.Add(self.header, 0, wx.ALL, 10)
-        parent.main_sizer.Add(self.sizer, 0, wx.EXPAND | wx.LEFT, 10)
+        root.Add(self.header, 0, wx.ALL, 10)
+        root.Add(self.wrap, 0, wx.EXPAND | wx.LEFT, 10)
 
+        self.SetSizer(root)
         self.header.Hide()
 
-    # ------------------------------
-    def add_favorite(self, tile_data):
-        tile_id = tile_data["id"]
+    # ----------------------------
+    def clear(self):
+        """Remove all favorite tiles UI and reset state."""
+        for t in list(self.tiles_by_title.values()):
+            self.wrap.Detach(t)
+            t.Destroy()
+        self.tiles_by_title.clear()
 
-        if tile_id in self.tiles:
+        self.favorite_titles.clear()
+        self.tenant_name = None
+
+        self.header.Hide()
+        self.dashboard.Layout()
+        self.dashboard.FitInside()
+
+    # ----------------------------
+    def load_for_tenant(self, tenant_name: str):
+        """Load favorites for tenant and rebuild UI + sync hearts."""
+        self.tenant_name = tenant_name
+        favs = get_favorites(tenant_name) if tenant_name else []
+        self.favorite_titles = set(favs)
+
+        # Clear only UI tiles (keep favorite_titles already loaded)
+        for t in list(self.tiles_by_title.values()):
+            self.wrap.Detach(t)
+            t.Destroy()
+        self.tiles_by_title.clear()
+
+        if not self.favorite_titles:
+            self.header.Hide()
+        else:
+            self.header.Show()
+
+        for title in favs:
+            self._add_favorite_tile_ui(title)
+
+        self._sync_main_tiles()
+
+    # ----------------------------
+    def toggle(self, title: str, is_favorite: bool):
+        """Called by Tile heart click."""
+        if not self.tenant_name:
+            return
+
+        if is_favorite:
+            self.favorite_titles.add(title)
+            self._add_favorite_tile_ui(title)
+        else:
+            self.favorite_titles.discard(title)
+            self._remove_favorite_tile_ui(title)
+
+        set_favorites(self.tenant_name, sorted(self.favorite_titles))
+
+        # Header visibility
+        if self.favorite_titles:
+            self.header.Show()
+        else:
+            self.header.Hide()
+
+        self._sync_main_tiles()
+
+    # ----------------------------
+    def _add_favorite_tile_ui(self, title: str):
+        if title in self.tiles_by_title:
+            return
+
+        data = getattr(self.dashboard, "tile_registry", {}).get(title)
+        if not data:
             return
 
         tile = Tile(
-            self.parent,
-            title=tile_data["title"],
-            description=tile_data["description"],
-            icon=tile_data["icon"],
-            on_click=tile_data["on_click"],
+            self,
+            header=data["title"],
+            description=data["description"],
+            on_click=data["on_click"],
             is_favorite=True,
-            tile_id=tile_id,
-            on_favorite_toggle=self.on_favorite_toggle
+            on_favorite_toggle=self.toggle
         )
 
-        self.tiles[tile_id] = tile
-        self.sizer.Add(tile, 0, wx.ALL, 6)
+        self.tiles_by_title[title] = tile
+        self.wrap.Add(tile, 0, wx.ALL, 6)
 
-        self.header.Show()
-        self.parent.Layout()
-        self.parent.SetupScrolling()
+        self.dashboard.Layout()
+        self.dashboard.FitInside()
 
-    # ------------------------------
-    def remove_favorite(self, tile_id):
-        tile = self.tiles.pop(tile_id, None)
+    # ----------------------------
+    def _remove_favorite_tile_ui(self, title: str):
+        tile = self.tiles_by_title.pop(title, None)
         if not tile:
             return
 
+        self.wrap.Detach(tile)
         tile.Destroy()
 
-        if not self.tiles:
-            self.header.Hide()
+        self.dashboard.Layout()
+        self.dashboard.FitInside()
 
-        self.parent.Layout()
-        self.parent.SetupScrolling()
+    # ----------------------------
+    def _sync_main_tiles(self):
+        """Sync heart state on main dashboard tiles."""
+        favs = self.favorite_titles
 
-    # ------------------------------
-    def has_favorites(self):
-        return bool(self.tiles)
+        for _cat, items in self.dashboard.category_tiles.items():
+            for tile, _t, _d in items:
+                tile.set_favorite(tile.header in favs)
 
-    def toggle(self, title, is_favorite):
-        if is_favorite:
-            self.add(title)
-        else:
-            self.remove(title)
-
-    def toggle(self, tile,is_favorite):
-        title = tile.title
-
-        if title in self.favorite_titles:
-            self.favorite_titles.remove(title)
-            self.remove_favorite_tile(title)
-        else:
-            self.favorite_titles.add(title)
-            self.add_favorite_tile(tile)
-
-    def add_favorite_tile(self, tile):
-        fav_tile = tile.clone_for_favorite(self)
-        self.sizer.Add(fav_tile, 0, wx.EXPAND | wx.ALL, 5)
-        self.Layout()
-
-    def remove_favorite_tile(self, title):
-        for child in self.GetChildren():
-            if getattr(child, "title", None) == title:
-                self.sizer.Detach(child)
-                child.Destroy()
-                break
-        self.Layout()
-
+        self.dashboard.Layout()
+        self.dashboard.FitInside()

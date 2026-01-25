@@ -10,7 +10,7 @@ class LocaleManager:
             del self.locale
 
         self.locale = wx.Locale()
-
+        #lang map
         lang_map = {
             "en": wx.LANGUAGE_ENGLISH,
             "fr": wx.LANGUAGE_FRENCH,

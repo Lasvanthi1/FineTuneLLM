@@ -2,8 +2,9 @@ import wx
 import wx.grid as gridlib
 import json
 import os
+from storage import get_json_path
+JSON_FILE = str(get_json_path())
 
-JSON_FILE = "environments.json"
 
 FIXED_VARIABLES = [
     "SACserviceFQDN",
@@ -39,7 +40,7 @@ ENV_COLORS = [
 # ==================================================
 def load_json():
     if not os.path.exists(JSON_FILE):
-        return {"SAC_TENANTS": {}}
+        return {"SAC_TENANT": {}}
     with open(JSON_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
@@ -51,16 +52,25 @@ def save_json(data):
 
 def get_favorites(tenant):
     data = load_json()
-    return data.get("SAC_TENANTS", {}).get(tenant, {}).get("favorites", [])
+    tenant_entry = data.get("SAC_TENANT", {}).get(tenant, {})
+    # Return empty list if it's just a string, or the list if it's already a dict
+    if isinstance(tenant_entry, dict):
+        return tenant_entry.get("favorites", [])
+    return []
 
 
 def set_favorites(tenant, favorites):
     data = load_json()
-    tenants = data.setdefault("SAC_TENANTS", {})
-    tenant_data = tenants.setdefault(tenant, {})
-    tenant_data["favorites"] = favorites
-    save_json(data)
+    tenants = data.setdefault("SAC_TENANT", {})
+    tenant_entry = tenants.get(tenant, "")
 
+    # Convert string to dict if needed to store favorites
+    if not isinstance(tenant_entry, dict):
+        tenants[tenant] = {"url": tenant_entry, "favorites": favorites}
+    else:
+        tenants[tenant]["favorites"] = favorites
+
+    save_json(data)
 
 # ==================================================
 # ENVIRONMENT DIALOG
@@ -76,7 +86,7 @@ class EnvDialog(wx.Dialog):
         self.env_name = env_name
         self.is_dirty = False
 
-        self.data = load_json().get("SAC_TENANTS", {}).get(env_name, {})
+        self.data = load_json().get("SAC_TENANT", {}).get(env_name, {})
 
         panel = wx.Panel(self)
         vbox = wx.BoxSizer(wx.VERTICAL)
@@ -203,7 +213,7 @@ class EnvDialog(wx.Dialog):
             result[key] = val
 
         data = load_json()
-        data.setdefault("SAC_TENANTS", {})[self.env_name] = result
+        data.setdefault("SAC_TENANT", {})[self.env_name] = result
         save_json(data)
 
         self.is_dirty = False

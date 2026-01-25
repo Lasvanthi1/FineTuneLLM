@@ -1,3 +1,4 @@
+#search logic
 class DashboardSearch:
     def __init__(self, dashboard):
         self.dashboard = dashboard

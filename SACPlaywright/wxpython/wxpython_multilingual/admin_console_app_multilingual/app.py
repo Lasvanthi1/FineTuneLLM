@@ -1,5 +1,7 @@
 import wx
 from frame import AdminFrame
+from storage import ensure_json_exists
+ensure_json_exists()
 
 class AdminApp(wx.App):
     def OnInit(self):
